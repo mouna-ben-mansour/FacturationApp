@@ -1,4 +1,5 @@
 ﻿using Infociel.Models;
+using Infociel.Properties;
 using Infociel.Repositories;
 using System;
 using System.Collections.Generic;
@@ -43,12 +44,12 @@ namespace Infociel.ViewModels
             if (user != null)
             {
                 CurrentUserAccount.Username = user.Username;
-                CurrentUserAccount.DisplayName = $"Welcome {user.Name} {user.LastName} ;)";
+                CurrentUserAccount.DisplayName = $"{Resources.Welcome_Message} {user.Name} {user.LastName} ;)";
                 CurrentUserAccount.ProfilePicture = null;
             }
             else
             {
-                CurrentUserAccount.DisplayName = "Invalid user, not logged in";
+                CurrentUserAccount.DisplayName = Resources.Invalid_UserMessage; 
               //  Application.Current.Shutdown();
             }
         }

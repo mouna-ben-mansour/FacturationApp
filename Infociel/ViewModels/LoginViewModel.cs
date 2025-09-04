@@ -1,4 +1,5 @@
 ﻿using Infociel.Models;
+using Infociel.Properties;
 using Infociel.Repositories;
 using System;
 using System.Collections.Generic;
@@ -118,7 +119,7 @@ namespace Infociel.ViewModels
             }
             else
             {
-                ErrorMessage = "* Invalid username or password";
+                ErrorMessage = Resources.Error_InvalidCredentials;
             }
 
         }

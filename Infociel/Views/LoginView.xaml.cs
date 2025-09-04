@@ -11,6 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Infociel.Services;
 
 namespace Infociel.Views
 {
@@ -22,6 +23,57 @@ namespace Infociel.Views
         public LoginView()
         {
             InitializeComponent();
+            InitializeLanguage();
+            UpdateLanguageButtons();
+        }
+        private void InitializeLanguage()
+        {
+            // Load saved language preference or use system default
+            var savedLanguage = Properties.Settings.Default.Language;
+
+            if (string.IsNullOrEmpty(savedLanguage))
+            {
+                // Use system language as default
+                var systemLanguage = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+                savedLanguage = systemLanguage == "fr" ? "fr-FR" : "en-US";
+            }
+
+            LocalizationService.Instance.SetLanguage(savedLanguage);
+            UpdateLanguageButtons();
+        }
+
+        private void UpdateLanguageButtons()
+        {
+            var currentLanguage = LocalizationService.Instance.CurrentCulture.TwoLetterISOLanguageName;
+
+            // Update button styles to show active language
+            btnEnglish.Background = currentLanguage == "en" ?
+                System.Windows.Media.Brushes.MediumSlateBlue :
+                System.Windows.Media.Brushes.Transparent;
+
+            btnFrench.Background = currentLanguage == "fr" ?
+                System.Windows.Media.Brushes.MediumSlateBlue :
+                System.Windows.Media.Brushes.Transparent;
+        }
+
+        private void btnEnglish_Click(object sender, RoutedEventArgs e)
+        {
+            SetLanguage("en-US");
+        }
+
+        private void btnFrench_Click(object sender, RoutedEventArgs e)
+        {
+            SetLanguage("fr-FR");
+        }
+
+        private void SetLanguage(string cultureCode)
+        {
+            LocalizationService.Instance.SetLanguage(cultureCode);
+            UpdateLanguageButtons();
+
+            // Save language preference
+            Properties.Settings.Default.Language = cultureCode;
+            Properties.Settings.Default.Save();
         }
         private void Window_MouseDown(object sender, MouseButtonEventArgs e)
         {

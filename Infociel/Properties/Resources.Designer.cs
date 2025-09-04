@@ -59,5 +59,149 @@ namespace Infociel.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fermer.
+        /// </summary>
+        internal static string Common_Close {
+            get {
+                return ResourceManager.GetString("Common_Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Réduire.
+        /// </summary>
+        internal static string Common_Minimize {
+            get {
+                return ResourceManager.GetString("Common_Minimize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Échec de la connexion. Veuillez réessayer..
+        /// </summary>
+        internal static string Error_ConnectionFailed {
+            get {
+                return ResourceManager.GetString("Error_ConnectionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Le mot de passe est requis.
+        /// </summary>
+        internal static string Error_EmptyPassword {
+            get {
+                return ResourceManager.GetString("Error_EmptyPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Le nom d&apos;utilisateur est requis.
+        /// </summary>
+        internal static string Error_EmptyUsername {
+            get {
+                return ResourceManager.GetString("Error_EmptyUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nom d&apos;utilisateur ou mot de passe incorrect.
+        /// </summary>
+        internal static string Error_InvalidCredentials {
+            get {
+                return ResourceManager.GetString("Error_InvalidCredentials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Utilisateur invalide.
+        /// </summary>
+        internal static string Invalid_UserMessage {
+            get {
+                return ResourceManager.GetString("Invalid_UserMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Votre application ultime.
+        /// </summary>
+        internal static string Login_AppDescription {
+            get {
+                return ResourceManager.GetString("Login_AppDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mercury Sales.
+        /// </summary>
+        internal static string Login_AppName {
+            get {
+                return ResourceManager.GetString("Login_AppName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SE CONNECTER.
+        /// </summary>
+        internal static string Login_Button {
+            get {
+                return ResourceManager.GetString("Login_Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mot de passe oublié ?.
+        /// </summary>
+        internal static string Login_ForgotPassword {
+            get {
+                return ResourceManager.GetString("Login_ForgotPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mot de passe.
+        /// </summary>
+        internal static string Login_Password {
+            get {
+                return ResourceManager.GetString("Login_Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Réinitialiser.
+        /// </summary>
+        internal static string Login_Reset {
+            get {
+                return ResourceManager.GetString("Login_Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CONNEXION.
+        /// </summary>
+        internal static string Login_Title {
+            get {
+                return ResourceManager.GetString("Login_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nom d&apos;utilisateur.
+        /// </summary>
+        internal static string Login_Username {
+            get {
+                return ResourceManager.GetString("Login_Username", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bienvenue.
+        /// </summary>
+        internal static string Welcome_Message {
+            get {
+                return ResourceManager.GetString("Welcome_Message", resourceCulture);
+            }
+        }
     }
 }
