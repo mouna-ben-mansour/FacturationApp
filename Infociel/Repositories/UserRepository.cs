@@ -1,12 +1,14 @@
 ﻿using Infociel.Models;
+using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Crypto.Generators;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using MySql.Data.MySqlClient;
 using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using BCrypt.Net;
 
 namespace Infociel.Repositories
 {
@@ -19,19 +21,52 @@ namespace Infociel.Repositories
 
         public bool AuthenticateUser(NetworkCredential credential)
         {
-            bool validUser;
+            bool validUser = false;
             Console.WriteLine("🔍 Authenticating user...");
             Console.WriteLine($"👤 Username: {credential.UserName}");
+
             using (var connection = GetConnection())
             using (var command = new MySqlCommand())
             {
                 connection.Open();
                 command.Connection = connection;
-                command.CommandText = "select * from `user` where Username=@username and Password=@password";
+
+                // First, get the hashed password from the database
+                command.CommandText = "SELECT Password FROM `c_users` WHERE Username=@username";
                 command.Parameters.Add("@username", MySqlDbType.VarChar).Value = credential.UserName;
-                command.Parameters.Add("@password", MySqlDbType.VarChar).Value = credential.Password;
-                validUser = command.ExecuteScalar() == null ? false : true;
+
+                var result = command.ExecuteScalar();
+
+                if (result != null)
+                {
+                    string hashedPassword = result.ToString();
+
+                    // Verify the plain text password against the hash
+                    try
+                    {
+                        validUser = BCrypt.Net.BCrypt.Verify(credential.Password, hashedPassword);
+
+                        if (validUser)
+                        {
+                            Console.WriteLine("✅ Authentication successful");
+                        }
+                        else
+                        {
+                            Console.WriteLine("❌ Invalid password");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"❌ Error verifying password: {ex.Message}");
+                        validUser = false;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("❌ User not found");
+                }
             }
+
             return validUser;
         }
 
@@ -58,7 +93,7 @@ namespace Infociel.Repositories
             {
                 connection.Open();
                 command.Connection = connection;
-                command.CommandText = "select * from  `user` where Username=@username";
+                command.CommandText = "select * from  `c_users` where Username=@username";
                 command.Parameters.Add("@username", MySqlDbType.VarChar).Value = username;
                 using (var reader = command.ExecuteReader())
                 {
@@ -66,12 +101,12 @@ namespace Infociel.Repositories
                     {
                         user = new UserModel()
                         {
-                            Id = reader[0].ToString(),
-                            Username = reader[1].ToString(),
+                            Id = reader["id"].ToString(),
+                            Username = reader["username"].ToString(),
                             Password = string.Empty,
-                            Name = reader[3].ToString(),
-                            LastName = reader[4].ToString(),
-                            Email = reader[5].ToString(),
+                            FirstName = reader["first_name"].ToString(),
+                            LastName = reader["last_name"].ToString(),
+                            Email = reader["email"].ToString(),
                         };
                     }
                 }

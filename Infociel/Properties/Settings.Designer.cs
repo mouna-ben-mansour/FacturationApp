@@ -25,7 +25,7 @@ namespace Infociel.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("en")]
+        [global::System.Configuration.DefaultSettingValueAttribute("fr")]
         public string Language {
             get {
                 return ((string)(this["Language"]));

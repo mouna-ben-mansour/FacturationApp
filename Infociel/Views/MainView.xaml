@@ -4,16 +4,342 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Infociel.Views"
-         xmlns:viewModel="clr-namespace:Infociel.ViewModels" 
+        xmlns:viewModel="clr-namespace:Infociel.ViewModels" 
+        xmlns:ext="clr-namespace:Infociel.Extensions"
         mc:Ignorable="d"
-        Title="MainView" Height="450" Width="800">
+        Title="MainView" Height="700" Width="1200"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        MouseDown="Window_MouseDown"
+        Background="Transparent"
+        AllowsTransparency="true">
+
     <Window.DataContext>
         <viewModel:MainViewModel/>
     </Window.DataContext>
-    <Grid>
-        <TextBlock Text="{Binding CurrentUserAccount.DisplayName}"
-                   FontSize="30"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"/>
-    </Grid>
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+
+        <!-- Menu Button Style -->
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#3A2D5C"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#28AEED"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#278BEF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Logout Button Style -->
+        <Style x:Key="LogoutButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#DA34AE"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="15">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C62DAE"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#B028A3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Window Control Button Style -->
+        <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="9" Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="12">
+        <Border.Background>
+            <ImageBrush ImageSource="/Images/bk.jpg" Stretch="Fill"/>
+        </Border.Background>
+
+        <Border CornerRadius="10"
+                Background="#1b1448"
+                BorderBrush="MediumSlateBlue"
+                BorderThickness="2"
+                Opacity="0.95">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Window Title Bar -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="80"/>
+                        <ColumnDefinition Width="25"/>
+                        <ColumnDefinition Width="25"/>
+                        <ColumnDefinition Width="25"/>
+                        <ColumnDefinition Width="5"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                        <Image Source="/Images/bk.jpg" Width="20" Height="20" Margin="0,0,8,0"/>
+                        <TextBlock Text="{ext:Localize Main_Title}"
+                                   Foreground="White"
+                                   FontSize="12"
+                                   FontFamily="Montserrat"
+                                   FontWeight="Medium"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Language Selection -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" 
+                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button x:Name="btnEnglish" Content="EN" 
+                                Width="20" Height="20" FontSize="8" 
+                                Margin="2,0" Click="btnEnglish_Click"
+                                BorderThickness="1" BorderBrush="Gray"
+                                Background="Transparent" Foreground="White"
+                                Cursor="Hand"/>
+                        <Button x:Name="btnFrench" Content="FR" 
+                                Width="20" Height="20" FontSize="8" 
+                                Margin="2,0" Click="btnFrench_Click"
+                                BorderThickness="1" BorderBrush="Gray"
+                                Background="Transparent" Foreground="White"
+                                Cursor="Hand"/>
+                    </StackPanel>
+
+                    <!-- Window Controls -->
+                    <Button x:Name="btnMinimize" Content="-" 
+                            Grid.Column="2"
+                            Click="btnMinimize_Click"
+                            ToolTip="{ext:Localize Common_Minimize}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+                                <Setter Property="Background" Value="#28AEED"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#278BEF"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button x:Name="btnMaximize" Content="□" 
+                            Grid.Column="3"
+                            Background="#FFA500"
+                            Click="btnMaximize_Click"
+                            ToolTip="{ext:Localize Common_Maximize}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+                                <Setter Property="Background" Value="#FFA500"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#FF8C00"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button x:Name="btnClose" Content="X" 
+                            Grid.Column="4"
+                            Background="#DA34AE"
+                            Click="btnClose_Click"
+                            ToolTip="{ext:Localize Common_Close}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource WindowControlButtonStyle}">
+                                <Setter Property="Background" Value="#DA34AE"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#C62DAE"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+
+                <!-- Menu Bar -->
+                <Border Grid.Row="1" 
+                        Background="#2A1B4A" 
+                        BorderBrush="#3A2D5C" 
+                        BorderThickness="0,1,0,1">
+                    <DockPanel>
+                        <!-- Logout Button (Right Side) -->
+                        <Button DockPanel.Dock="Right" 
+                                Style="{StaticResource LogoutButtonStyle}"
+                                Command="{Binding LogoutCommand}"
+                                Margin="0,0,20,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{ext:Localize Main_Logout}" Margin="0,0,5,0"/>
+                                <TextBlock Text="(" FontWeight="Normal"/>
+                                <TextBlock Text="{Binding CurrentUserAccount.DisplayName}" FontWeight="Normal"/>
+                                <TextBlock Text=")" FontWeight="Normal"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Help Button -->
+                        <Button DockPanel.Dock="Right" 
+                                Content="?" 
+                                Style="{StaticResource MenuButtonStyle}"
+                                Command="{Binding ShowHelpCommand}"
+                                Width="40"
+                                Margin="0,0,10,0"/>
+
+                        <!-- Main Menu Items -->
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
+                                <Button Content="{ext:Localize Menu_File}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="File"/>
+                                <Button Content="{ext:Localize Menu_Products}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Products"/>
+                                <Button Content="{ext:Localize Menu_Clients}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Clients"/>
+                                <Button Content="{ext:Localize Menu_Suppliers}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Suppliers"/>
+                                <Button Content="{ext:Localize Menu_Finance}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Finance"/>
+                                <Button Content="{ext:Localize Menu_GeneralExpenses}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="GeneralExpenses"/>
+                                <Button Content="{ext:Localize Menu_Tools}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Tools"/>
+                                <Button Content="{ext:Localize Menu_Accounting}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Accounting"/>
+                                <Button Content="{ext:Localize Menu_Windows}" 
+                                        Style="{StaticResource MenuButtonStyle}"
+                                        Command="{Binding NavigateCommand}"
+                                        CommandParameter="Windows"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <!-- Main Content Area -->
+                <Grid Grid.Row="2" Background="#F0F0F0" Margin="2">
+                    <Border CornerRadius="8" Background="White" Margin="10">
+                        <ContentControl Content="{Binding CurrentViewModel}" Margin="20">
+                            <ContentControl.Resources>
+                                <!-- Default template when no specific view is loaded -->
+                                <DataTemplate x:Key="DefaultTemplate">
+                                    <Grid>
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Image Source="/Images/bk.jpg" Width="80" Height="80" Opacity="0.3"/>
+                                            <TextBlock Text="{ext:Localize Welcome_Message}"
+                                                       FontFamily="Montserrat"
+                                                       FontSize="18"
+                                                       FontWeight="Medium"
+                                                       Foreground="#666666"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,20,0,5"/>
+                                            <TextBlock Text="{Binding CurrentUserAccount.DisplayName}"
+                                                       FontFamily="Montserrat"
+                                                       FontSize="24"
+                                                       FontWeight="Bold"
+                                                       Foreground="#1b1448"
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{ext:Localize Main_SelectMenuOption}"
+                                                       FontFamily="Montserrat"
+                                                       FontSize="12"
+                                                       Foreground="#999999"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,10,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+
+                                <!-- Add your specific ViewModels DataTemplates here -->
+                                <!-- Example:
+                                <DataTemplate DataType="{x:Type viewModel:FileViewModel}">
+                                    <local:FileView/>
+                                </DataTemplate>
+                                -->
+                            </ContentControl.Resources>
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource DefaultTemplate}"/>
+                                    <!-- Add triggers for specific ViewModels when available -->
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Border>
 </Window>

@@ -12,7 +12,7 @@ namespace Infociel.Repositories
         private readonly string _connectionString;
         public RepositoryBase()
         {
-            _connectionString = "server=localhost;uid=root;pwd=;database=mvvmlogindb;Integrated Security=true";
+            _connectionString = "server=localhost;uid=root;pwd=;database=mercurysales;Integrated Security=true";
         }
         protected MySqlConnection GetConnection()
         {

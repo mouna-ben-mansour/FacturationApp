@@ -121,7 +121,7 @@
     <value>LOG IN</value>
   </data>
   <data name="Login_AppName" xml:space="preserve">
-    <value>Mercury Sales</value>
+    <value>INFOCIEL</value>
   </data>
   <data name="Login_AppDescription" xml:space="preserve">
     <value>Your ultimate Application</value>
@@ -164,5 +164,59 @@
   </data>
   <data name="Invalid_UserMessage" xml:space="preserve">
     <value>Invalid user, not logged in</value>
+  </data>
+  <data name="Main_Title" xml:space="preserve">
+    <value>Infociel</value>
+  </data>
+  <data name="Common_Maximize" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="Main_Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Menu_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Menu_Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="Menu_Clients" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="Menu_Suppliers" xml:space="preserve">
+    <value>Suppliers</value>
+  </data>
+  <data name="Menu_Finance" xml:space="preserve">
+    <value>Finance</value>
+  </data>
+  <data name="Menu_GeneralExpenses" xml:space="preserve">
+    <value>General Expenses</value>
+  </data>
+  <data name="Menu_Tools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="Menu_Accounting" xml:space="preserve">
+    <value>Accounting</value>
+  </data>
+  <data name="Menu_Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="Main_SelectMenuOption" xml:space="preserve">
+    <value>Please select a menu option</value>
+  </data>
+  <data name="Error_Logout" xml:space="preserve">
+    <value>Error during logout</value>
+  </data>
+  <data name="Error_Logout_Title" xml:space="preserve">
+    <value>Logout Error</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Help_AboutApplication" xml:space="preserve">
+    <value>Application Management - Version 1.0\n\nDeveloped by Infociel\n\nFor help, contact support.</value>
+  </data>
+  <data name="Placeholder_Message" xml:space="preserve">
+    <value>Welcome to the {0} section. This feature is under development.</value>
   </data>
 </root>

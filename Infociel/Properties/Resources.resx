@@ -121,7 +121,7 @@
     <value>CONNEXION</value>
   </data>
   <data name="Login_AppName" xml:space="preserve">
-    <value>Mercury Sales</value>
+    <value>INFOCIEL</value>
   </data>
   <data name="Login_AppDescription" xml:space="preserve">
     <value>Votre application ultime</value>
@@ -164,5 +164,60 @@
   </data>
   <data name="Invalid_UserMessage" xml:space="preserve">
     <value>Utilisateur invalide</value>
+  </data>
+  <data name="Main_Title" xml:space="preserve">
+    <value>Infociel</value>
+    <comment>Main View Title</comment>
+  </data>
+  <data name="Common_Maximize" xml:space="preserve">
+    <value>Agrandir</value>
+  </data>
+  <data name="Main_Logout" xml:space="preserve">
+    <value>Déconnexion</value>
+  </data>
+  <data name="Menu_File" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="Menu_Products" xml:space="preserve">
+    <value>Produits</value>
+  </data>
+  <data name="Menu_Clients" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="Menu_Suppliers" xml:space="preserve">
+    <value>Fournisseurs</value>
+  </data>
+  <data name="Menu_Finance" xml:space="preserve">
+    <value>Finance</value>
+  </data>
+  <data name="Menu_GeneralExpenses" xml:space="preserve">
+    <value>Dépenses Générales</value>
+  </data>
+  <data name="Menu_Tools" xml:space="preserve">
+    <value>Outils</value>
+  </data>
+  <data name="Menu_Accounting" xml:space="preserve">
+    <value>Comptabilité</value>
+  </data>
+  <data name="Menu_Windows" xml:space="preserve">
+    <value>Fenêtres</value>
+  </data>
+  <data name="Main_SelectMenuOption" xml:space="preserve">
+    <value>Veuillez sélectionner une option du menu</value>
+  </data>
+  <data name="Error_Logout" xml:space="preserve">
+    <value>Erreur lors de la déconnexion</value>
+  </data>
+  <data name="Error_Logout_Title" xml:space="preserve">
+    <value>Erreur de déconnexion</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="Help_AboutApplication" xml:space="preserve">
+    <value>Application de gestion - Version 1.0\n\nDéveloppée par Infociel\n\nPour toute aide, contactez le support technique.</value>
+  </data>
+  <data name="Placeholder_Message" xml:space="preserve">
+    <value>Bienvenue dans la section {0}. Cette fonctionnalité est en cours de développement.</value>
   </data>
 </root>
