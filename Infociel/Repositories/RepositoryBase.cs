@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MySql.Data.MySqlClient;
+using System.Configuration;
 
 namespace Infociel.Repositories
 {
@@ -12,7 +13,7 @@ namespace Infociel.Repositories
         private readonly string _connectionString;
         public RepositoryBase()
         {
-            _connectionString = "server=localhost;uid=root;pwd=;database=mercurysales;Integrated Security=true";
+            _connectionString = ConfigurationManager.ConnectionStrings["InfocielDbConnection"].ConnectionString; ;
         }
         protected MySqlConnection GetConnection()
         {
