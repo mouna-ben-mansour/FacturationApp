@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Color Resources -->
+    <Color x:Key="PrimaryColor">#462AD8</Color>
+    <Color x:Key="PrimaryHoverColor">#28AEED</Color>
+    <Color x:Key="PrimaryLightHoverColor">#278BEF</Color>
+
+	<Color x:Key="SecondaryHoverColor">#FFA500</Color>
+	<Color x:Key="SecondaryLightHoverColor">#FF8C00</Color>
+
+    <Color x:Key="AccentColor">#DA34AE</Color>
+    <Color x:Key="AccentHoverColor">#C62DAE</Color>
+
+    <Color x:Key="BorderColor">MediumSlateBlue</Color>
+    <Color x:Key="InputBorderColor">DarkGray</Color>
+    <Color x:Key="LanguageButtonBorderColor">Gray</Color>
+
+    <Color x:Key="TextColor">White</Color>
+    <Color x:Key="TextMutedColor">DarkGray</Color>
+    <Color x:Key="TextCaretColor">LightGray</Color>
+    <Color x:Key="ErrorColor">#D7596D</Color>
+
+    <Color x:Key="BackgroundCardColor">#1b1448</Color>
+    <Color x:Key="TransparentColor">Transparent</Color>
+
+	<Color x:Key="MenuMainColor">#2A1B4A</Color>
+	<Color x:Key="MenuBorderColor">#3A2D5C</Color>
+
+	<Color x:Key="MainContentAreaColor">#F0F0F0</Color>
+
+    <!-- Brush Resources -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="{StaticResource PrimaryHoverColor}"/>
+    <SolidColorBrush x:Key="PrimaryLightHoverBrush" Color="{StaticResource PrimaryLightHoverColor}"/>
+
+	<SolidColorBrush x:Key="SecondaryHoverBrush" Color="{StaticResource SecondaryHoverColor}"/>
+	<SolidColorBrush x:Key="SecondaryLightHoverBrush" Color="{StaticResource SecondaryLightHoverColor}"/>
+
+	<SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}"/>
+
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="InputBorderBrush" Color="{StaticResource InputBorderColor}"/>
+    <SolidColorBrush x:Key="LanguageButtonBorderBrush" Color="{StaticResource LanguageButtonBorderColor}"/>
+
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="TextCaretBrush" Color="{StaticResource TextCaretColor}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+
+    <SolidColorBrush x:Key="BackgroundCardBrush" Color="{StaticResource BackgroundCardColor}"/>
+    <SolidColorBrush x:Key="TransparentBrush" Color="{StaticResource TransparentColor}"/>
+
+	<SolidColorBrush x:Key="BackgroundMenuCardBrush" Color="{StaticResource MenuMainColor}"/>
+	<SolidColorBrush x:Key="MenuBorderBrush" Color="{StaticResource MenuBorderColor}"/>
+	
+	<SolidColorBrush x:Key="MainContentAreaBrush" Color="{StaticResource MainContentAreaColor}"/>
+	<SolidColorBrush x:Key="MainContentBorderBrush" Color="{StaticResource TextColor}"/>
+
+    <!-- Opacity Values -->
+    <sys:Double x:Key="OverlayOpacity">0.95</sys:Double>
+
+</ResourceDictionary>
