@@ -340,6 +340,15 @@ namespace Infociel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Utilisateurs.
+        /// </summary>
+        internal static string Menu_Users {
+            get {
+                return ResourceManager.GetString("Menu_Users", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fenêtres.
         /// </summary>
         internal static string Menu_Windows {

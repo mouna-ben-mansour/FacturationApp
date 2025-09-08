@@ -29,6 +29,7 @@
 	<Color x:Key="MenuBorderColor">#3A2D5C</Color>
 
 	<Color x:Key="MainContentAreaColor">#F0F0F0</Color>
+	<Color x:Key="LanguageHoverColor">#200F53</Color>
 
     <!-- Brush Resources -->
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
@@ -44,6 +45,7 @@
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
     <SolidColorBrush x:Key="InputBorderBrush" Color="{StaticResource InputBorderColor}"/>
     <SolidColorBrush x:Key="LanguageButtonBorderBrush" Color="{StaticResource LanguageButtonBorderColor}"/>
+    <SolidColorBrush x:Key="LanguageHoverColorBrush" Color="{StaticResource LanguageHoverColor}"/>
 
     <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
     <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>

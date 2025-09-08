@@ -1,0 +1,20 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:viewModel="clr-namespace:Infociel.ViewModels"
+                    xmlns:local="clr-namespace:Infociel.Views">
+    <DataTemplate DataType="{x:Type viewModel:FileViewModel}">
+        <local:FileView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type viewModel:PlaceholderViewModel}">
+        <local:PlaceholderView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type viewModel:ProductViewModel}">
+        <local:ProductView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type viewModel:ClientViewModel}">
+        <local:ClientView/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type viewModel:UserViewModel}">
+        <local:UserView/>
+    </DataTemplate>
+</ResourceDictionary>

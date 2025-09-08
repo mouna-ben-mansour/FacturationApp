@@ -220,4 +220,7 @@
   <data name="Placeholder_Message" xml:space="preserve">
     <value>Bienvenue dans la section {0}. Cette fonctionnalité est en cours de développement.</value>
   </data>
+  <data name="Menu_Users" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
 </root>

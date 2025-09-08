@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Infociel.ViewModels
 {
-    public class PlaceholderViewModel
+    public class PlaceholderViewModel: ViewModelBase
     {
         public string SectionName { get; set; }
         public string Message => $"Welcome to {SectionName} section. This feature is under development.";

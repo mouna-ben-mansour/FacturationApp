@@ -21,6 +21,7 @@
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+     
     </Window.Resources>
 
     <Border Style="{StaticResource MainBorderStyle}">
@@ -114,7 +115,7 @@
                         </Button>
 
                         <!-- Help Button -->
-                        <Button DockPanel.Dock="Right" 
+                        <RadioButton DockPanel.Dock="Right" 
                                 Content="?" 
                                 Style="{StaticResource MenuButtonStyle}"
                                 Command="{Binding ShowHelpCommand}"
@@ -124,40 +125,40 @@
                         <!-- Main Menu Items -->
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" 
                                       VerticalScrollBarVisibility="Disabled">
-                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
-                                <Button Content="{ext:Localize Menu_File}" 
+                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0"  DataContext="{Binding Navigation}">
+                                <RadioButton Content="{ext:Localize Menu_File}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
-                                        CommandParameter="File"/>
-                                <Button Content="{ext:Localize Menu_Products}" 
+                                        CommandParameter="File" IsChecked="true"/>
+                                <RadioButton Content="{ext:Localize Menu_Products}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="Products"/>
-                                <Button Content="{ext:Localize Menu_Clients}" 
+                                <RadioButton Content="{ext:Localize Menu_Clients}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="Clients"/>
-                                <Button Content="{ext:Localize Menu_Suppliers}" 
+                                <RadioButton Content="{ext:Localize Menu_Users}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
-                                        CommandParameter="Suppliers"/>
-                                <Button Content="{ext:Localize Menu_Finance}" 
+                                        CommandParameter="Users"/>
+                                <RadioButton Content="{ext:Localize Menu_Finance}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="Finance"/>
-                                <Button Content="{ext:Localize Menu_GeneralExpenses}" 
+                                <RadioButton Content="{ext:Localize Menu_GeneralExpenses}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="GeneralExpenses"/>
-                                <Button Content="{ext:Localize Menu_Tools}" 
+                                <RadioButton Content="{ext:Localize Menu_Tools}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="Tools"/>
-                                <Button Content="{ext:Localize Menu_Accounting}" 
+                                <RadioButton Content="{ext:Localize Menu_Accounting}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="Accounting"/>
-                                <Button Content="{ext:Localize Menu_Windows}" 
+                                <RadioButton Content="{ext:Localize Menu_Windows}" 
                                         Style="{StaticResource MenuButtonStyle}"
                                         Command="{Binding NavigateCommand}"
                                         CommandParameter="Windows"/>
@@ -168,50 +169,9 @@
 
                 <!-- Main Content Area -->
                 <Grid Grid.Row="2" Style="{StaticResource MainContentAreaStyle}">
-                    <Border Style="{StaticResource MainContentBorderStyle}">
+                    <Border Style="{StaticResource MainContentBorderStyle}" Grid.Row="1"  DataContext="{Binding Navigation}">
                         <ContentControl Content="{Binding CurrentViewModel}" Margin="20">
-                            <ContentControl.Resources>
-                                <!-- Default template when no specific view is loaded -->
-                                <DataTemplate x:Key="DefaultTemplate">
-                                    <Grid>
-                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                            <Image Source="/Images/bk.jpg" Width="80" Height="80" Opacity="0.3"/>
-                                            <TextBlock Text="{ext:Localize Welcome_Message}"
-                                                       FontFamily="Montserrat"
-                                                       FontSize="18"
-                                                       FontWeight="Medium"
-                                                       Foreground="#666666"
-                                                       HorizontalAlignment="Center"
-                                                       Margin="0,20,0,5"/>
-                                            <TextBlock Text="{Binding CurrentUserAccount.DisplayName}"
-                                                       FontFamily="Montserrat"
-                                                       FontSize="24"
-                                                       FontWeight="Bold"
-                                                       Foreground="#1b1448"
-                                                       HorizontalAlignment="Center"/>
-                                            <TextBlock Text="{ext:Localize Main_SelectMenuOption}"
-                                                       FontFamily="Montserrat"
-                                                       FontSize="12"
-                                                       Foreground="#999999"
-                                                       HorizontalAlignment="Center"
-                                                       Margin="0,10,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
-                                </DataTemplate>
-
-                                <!-- Add your specific ViewModels DataTemplates here -->
-                                <!-- Example:
-                                <DataTemplate DataType="{x:Type viewModel:FileViewModel}">
-                                    <local:FileView/>
-                                </DataTemplate>
-                                -->
-                            </ContentControl.Resources>
-                            <ContentControl.Style>
-                                <Style TargetType="ContentControl">
-                                    <Setter Property="ContentTemplate" Value="{StaticResource DefaultTemplate}"/>
-                                    <!-- Add triggers for specific ViewModels when available -->
-                                </Style>
-                            </ContentControl.Style>
+                         
                         </ContentControl>
                     </Border>
                 </Grid>

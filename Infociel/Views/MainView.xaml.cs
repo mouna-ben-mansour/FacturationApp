@@ -26,8 +26,9 @@ namespace Infociel.Views
             public MainView()
             {
                 InitializeComponent();
-            InitializeLanguage();
-            UpdateLanguageButtons();
+                InitializeLanguage();
+                UpdateLanguageButtons();
+
         }
 
             #region Window Controls
@@ -162,7 +163,8 @@ namespace Infociel.Views
                 // Useful for responsive design adjustments
             }
 
-            #endregion
-        }
+        #endregion
+
+    }
     
 }
