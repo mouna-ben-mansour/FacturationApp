@@ -14,5 +14,9 @@ namespace Infociel.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
+        public int Status { get; set; }
+        public DateTime? Connected { get; set; }
+        public DateTime? Created { get; set; }
+        public string Country { get; set; }
     }
 }

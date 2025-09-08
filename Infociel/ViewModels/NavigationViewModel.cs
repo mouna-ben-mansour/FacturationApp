@@ -55,7 +55,7 @@ namespace Infociel.ViewModels
                     return new ClientViewModel();
 
                 case "Users":
-                    return new UserViewModel();
+                    return new UserViewModel(new UserRepository());
 
                 case "Finance":
                     // return new FinanceViewModel();
