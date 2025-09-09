@@ -5,94 +5,137 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Infociel.Views" xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              mc:Ignorable="d" 
+             xmlns:converters="clr-namespace:Infociel.Converters"
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+        <converters:StatusToBrushConverter x:Key="StatusToBrushConverter"/>
+        <converters:StatusToTextConverter x:Key="StatusToTextConverter"/>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"/>
-            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0"  Background="White">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="120"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Orientation="Horizontal"
-                        VerticalAlignment="Top"
-                        Grid.Column="0">
-                <fa:IconImage Icon="Search" Height="20" Width="20" Foreground="{StaticResource plainTextColor1}"/>
-                <TextBox Text="Search..."   
-                    FontSize="13"
-                         Height="24"
-                           Width="300"
-                           Background="Transparent"
-                             FontWeight="Medium"
-                             FontFamily="Montserrat"                            
-                             Foreground="{StaticResource plainTextColor3}"
-                             CaretBrush="{StaticResource plainTextColor3}"
-                             BorderBrush="{StaticResource plainTextColor3}"
-                             BorderThickness="0,0,0,1"                             
-                             VerticalContentAlignment="Center"
-                             Margin="5,5,0,0"></TextBox>
-            </StackPanel>
-            <Button Grid.Column="1"                           
-                            Content="Search"                            
-                            FontSize="12"
-                            FontFamily="Montserrat"
-                            Cursor="Hand"
-                            BorderThickness="0"
-                            Foreground="White"
-                    VerticalAlignment="Top">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Background" Value="#773DFF"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Height="30"
-                                                    CornerRadius="15"
-                                                    Background="{TemplateBinding Background}">
-                                        <ContentPresenter VerticalAlignment="Center"
-                                                                      HorizontalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                        <Style.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Background" Value="#836EFB"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
+        <Grid Width="300"  HorizontalAlignment="Left">
+                <TextBlock Margin="20 0" VerticalAlignment="Center" Foreground="#b0b9c6" IsHitTestVisible="false"
+                Panel.ZIndex="1" Text="Search here ..."
+                           Visibility="{Binding ElementName=txtSearch, Path=Text.IsEmplty, Converter={StaticResource BooleanToVisibility}}"/>
+                <TextBox x:Name="txtSearch" Style="{StaticResource textboxSearch}"/>
+            <fa:IconImage Icon="Search" Margin="0 0 15 0" Width="15" Height="15" Foreground="#b0b9c6"
+                   VerticalAlignment="Center" HorizontalAlignment="Right"/>
         </Grid>
-        <Border Grid.Row="1"
-                Background="#200F53"
-                Padding="10">
-            <DataGrid ColumnWidth="*"
-                  Background="#200F53"
-                  BorderThickness="0"  ItemsSource="{Binding Users}" AutoGenerateColumns="False">
-                <DataGrid.ColumnHeaderStyle>
-                    <Style TargetType="DataGridColumnHeader">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Foreground" Value="#BCBEE0"/>
-                        <Setter Property="Padding" Value="10,0,0,10"/>
-                        <Setter Property="FontFamily" Value="Montserrat"/>
-                        <Setter Property="FontSize" Value="15"/>
-                    </Style>
-                </DataGrid.ColumnHeaderStyle>
-                <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding Id}" ClipboardContentBinding="{x:Null}" Header="ID" HeaderStringFormat=""/>
-                    <DataGridTextColumn Binding="{Binding FirstName}" ClipboardContentBinding="{x:Null}" Header="First name"/>
-                    <DataGridTextColumn Binding="{Binding LastName}" ClipboardContentBinding="{x:Null}" Header="Last name"/>
-                    <DataGridTextColumn Binding="{Binding Username}" ClipboardContentBinding="{x:Null}" Header="Identifiant"/>
-                    <DataGridTextColumn Binding="{Binding Email}" ClipboardContentBinding="{x:Null}" Header="Email"/>
-                    <DataGridTextColumn Binding="{Binding Created}" ClipboardContentBinding="{x:Null}" Header="Date de création"/>
-                    <DataGridTextColumn Binding="{Binding Connected}" ClipboardContentBinding="{x:Null}" Header="Dernière connexion"/>
-                    <DataGridTextColumn Binding="{Binding Status}" ClipboardContentBinding="{x:Null}" Header="Status"/>
-                    <DataGridTextColumn Binding="{x:Null}" ClipboardContentBinding="{x:Null}" Header="Actions"/>
-                </DataGrid.Columns>
-            </DataGrid>
+        <Button Style="{StaticResource topButton}" Margin="0 0 20 0"  HorizontalAlignment="Right">
+            <fa:IconImage Icon="Cog"  Style="{StaticResource TopButtonIconStyle}"/>
+        </Button>
+        <Button Style="{StaticResource topButton}" Margin="0 0 55 0"  HorizontalAlignment="Right">
+            <fa:IconImage Icon="Bell"  Style="{StaticResource TopButtonIconStyle}"/>
+        </Button>
+        <TextBlock Text="Users" Grid.Row="1" FontSize="32" FontWeight="SemiBold" Margin="0 20 0 0"
+                   HorizontalAlignment="Left" Foreground="#121518"/>
+        <Button Style="{StaticResource addButton}">
+            <StackPanel Orientation="Horizontal">
+                <fa:IconImage Icon="plus" VerticalAlignment="Center" Width="11" Height="11" Margin="0 1 8 0" Foreground="#ffffff"/>
+                <TextBlock Text="Add New User"/>
+            </StackPanel>
+        </Button>
+        <Separator Height="1" Grid.Row="2" Background="#dae2ea" Margin="0 -1 0 10"/>
+        <TextBlock Text="68 Users" Grid.Row="3" FontSize="18" FontWeight="SemiBold"
+           Foreground="#121518" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+        <TextBlock Text="Filter by" Grid.Row="3" FontSize="13" FontWeight="SemiBold" Margin="0 0 215 0"
+           Foreground="#121518" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        
+        <!-- Filter -->
+        <Grid Width="200"  HorizontalAlignment="Right" Grid.Row="3">
+            <TextBlock Margin="15 0" VerticalAlignment="Center" Foreground="#b0b9c6" IsHitTestVisible="false"
+           Panel.ZIndex="1" Text="Search users ..."
+                      Visibility="{Binding ElementName=txtFilter, Path=Text.IsEmplty, Converter={StaticResource BooleanToVisibility}}"/>
+            <TextBox x:Name="txtFilter" Style="{StaticResource textboxFilter}"/>
+        </Grid>
+        <!-- Users Grid -->
+        <DataGrid  Style="{DynamicResource DataGridStyle1}" CellStyle="{DynamicResource DataGridCellStyle1}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.Row="4"
+     x:Name="usersDataGrid"  ItemsSource="{Binding Users}">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn CanUserResize="False" Width="auto">
+                    <DataGridCheckBoxColumn.HeaderTemplate>
+                        <DataTemplate>
+                            <CheckBox />
+                        </DataTemplate>
+                    </DataGridCheckBoxColumn.HeaderTemplate>
+                </DataGridCheckBoxColumn>
+
+                <DataGridTextColumn Binding="{Binding Id}" Header="#" IsReadOnly="True" CanUserResize="False" Width="auto" />
+                <DataGridTextColumn Binding="{Binding FirstName}" Header="First name"  IsReadOnly="True"  Width="*"/>
+                <DataGridTextColumn Binding="{Binding LastName}" Header="Last name"  IsReadOnly="True"  Width="*"/>
+                <DataGridTextColumn Binding="{Binding Username}" Header="Identifiant"  IsReadOnly="True"  Width="*"/>
+                <DataGridTextColumn Binding="{Binding Email}" Header="Email"  IsReadOnly="True"  Width="auto"/>
+                <DataGridTextColumn Binding="{Binding Created}" Header="Date de création"  IsReadOnly="True"  Width="*"/>
+                <DataGridTextColumn Binding="{Binding Connected}" Header="Dernière connexion"  IsReadOnly="True"  Width="*"/>
+                <DataGridTemplateColumn Header="Status" Width="Auto" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
+                                Padding="8 2"
+                                CornerRadius="5"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}"
+                                       Foreground="White"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Pays}" Header="Pays"  IsReadOnly="True"  Width="auto"/>
+                <DataGridTemplateColumn Header="Actions" IsReadOnly="True" Width="auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{ StaticResource gridEditButton}">
+                                    <fa:IconImage Icon="Pencil" Style="{StaticResource gridButtonIcon}"/>
+                                </Button>
+                                <Button  Style="{ StaticResource gridRemoveButton}" Margin="5 0 0 0">
+                                    <fa:IconImage Icon="DeleteLeft" Style="{StaticResource gridButtonIcon}"/>
+                                </Button>
+
+                            </StackPanel>
+                        </DataTemplate>
+
+                    </DataGridTemplateColumn.CellTemplate>
+                    <!-- Custom cell template content would go here -->
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+
+        </DataGrid>
+        <!-- Pagination -->
+        <Border Grid.Row="5" HorizontalAlignment="Right" BorderBrush="#dee4ec" BorderThickness="1"
+        CornerRadius="5" Padding="5" Background="White" Margin="0 10 10 10">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{ StaticResource pagingButton}">
+                    <fa:IconImage Icon="ChevronLeft" Style="{ StaticResource pagingButtonIcon}"/>
+                </Button>
+                <Rectangle Width="1" Fill="#dee4ec" Margin="3 7"/>
+                <Button Style="{StaticResource pagingButton}" Content="1"/>
+                <Button Style="{StaticResource pagingButton}" Content="2" Background="#7950f2" Foreground="#ffffff"/>
+                <Button Style="{StaticResource pagingButton}" Content="3"/>
+                <TextBlock Text="..." Foreground="#6c7682" VerticalAlignment="Center" FontSize="16"
+                           Margin="10 0"/>
+                <Button Style="{StaticResource pagingButton}" Content="7"/>
+                <Button Style="{StaticResource pagingButton}" Content="8"/>
+                <Button Style="{StaticResource pagingButton}" Content="9"/>
+                <Rectangle Width="1" Fill="#dee4ec" Margin="3 7"/>
+                <Button Style="{ StaticResource pagingButton}">
+                    <fa:IconImage Icon="ChevronRight" Style="{ StaticResource pagingButtonIcon}"/>
+                </Button>
+            </StackPanel>
         </Border>
+       
     </Grid>
 </UserControl>

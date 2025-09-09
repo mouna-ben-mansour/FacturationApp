@@ -28,7 +28,7 @@
 	<Color x:Key="MenuMainColor">#2A1B4A</Color>
 	<Color x:Key="MenuBorderColor">#3A2D5C</Color>
 
-	<Color x:Key="MainContentAreaColor">#F0F0F0</Color>
+	<Color x:Key="MainContentAreaColor">#eff2f7</Color>
 	<Color x:Key="LanguageHoverColor">#200F53</Color>
 
     <!--Background Colors-->

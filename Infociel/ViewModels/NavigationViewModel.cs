@@ -52,7 +52,7 @@ namespace Infociel.ViewModels
                     return new ProductViewModel();
 
                 case "Clients":
-                    return new ClientViewModel();
+                    return new ClientViewModel(new ClientRepository());
 
                 case "Users":
                     return new UserViewModel(new UserRepository());
