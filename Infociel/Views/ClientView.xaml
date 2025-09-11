@@ -8,7 +8,7 @@
              xmlns:ext="clr-namespace:Infociel.Extensions"
              xmlns:resx="clr-namespace:Infociel.Resources"
              mc:Ignorable="d" 
-             xmlns:converters="clr-namespace:Infociel.Converters"
+             xmlns:converters="clr-namespace:Infociel.Converters" xmlns:viewmodels="clr-namespace:Infociel.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:ClientViewModel}"
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
@@ -40,7 +40,7 @@
         </Button>
         <TextBlock Text="{ext:Localize Page_Title}" Grid.Row="1" FontSize="32" FontWeight="SemiBold" Margin="0 20 0 0"
                    HorizontalAlignment="Left" Foreground="#121518"/>
-        <Button Style="{StaticResource addButton}">
+        <Button Style="{StaticResource addButton}"  Click="OpenAddClient">
             <StackPanel Orientation="Horizontal">
                 <fa:IconImage Icon="plus" VerticalAlignment="Center" Width="11" Height="11" Margin="0 1 8 0" Foreground="#ffffff"/>
                 <TextBlock Text="{ext:Localize Add_Btn}"/>

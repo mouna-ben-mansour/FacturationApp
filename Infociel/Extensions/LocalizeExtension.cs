@@ -17,8 +17,8 @@ namespace Infociel.Extensions
 
         public class LocalizeExtension : MarkupExtension
         {
-            public string Key { get; set; }
-            public string ViewName { get; set; }
+            public string? Key { get; set; }
+            public string? ViewName { get; set; }
 
             public LocalizeExtension()
             {
@@ -43,7 +43,7 @@ namespace Infociel.Extensions
             if (string.IsNullOrEmpty(ViewName))
             {
                 var target = (serviceProvider as IProvideValueTarget)?.TargetObject;
-                ViewName = DetectViewName(target);
+                ViewName = DetectViewName(target ?? new object());
             }
 
             var binding = new Binding($"[{ViewName},{Key}]")

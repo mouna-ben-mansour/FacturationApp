@@ -39,7 +39,7 @@ namespace Infociel.Repositories
 
                 if (result != null)
                 {
-                    string hashedPassword = result.ToString();
+                    string hashedPassword = result?.ToString() ?? "default";
 
                     // Verify the plain text password against the hash
                     try
@@ -125,7 +125,7 @@ namespace Infociel.Repositories
 
         public UserModel GetByUsername(string username)
         {
-            UserModel user = null;
+            UserModel? user = null;
             using (var connection = GetConnection())
             using (var command = new MySqlCommand())
             {
@@ -149,6 +149,11 @@ namespace Infociel.Repositories
                     }
                 }
             }
+            if (user == null)
+            {
+                throw new InvalidOperationException("User not found");
+            }
+
             return user;
         }
 

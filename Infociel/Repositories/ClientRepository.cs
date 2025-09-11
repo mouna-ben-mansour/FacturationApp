@@ -1,5 +1,7 @@
-﻿using Infociel.Models;
+﻿using BCrypt.Net;
+using Infociel.Models;
 using MySql.Data.MySqlClient;
+using MySqlX.XDevAPI;
 using Org.BouncyCastle.Crypto.Generators;
 using System;
 using System.Collections.Generic;
@@ -8,7 +10,6 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
-using BCrypt.Net;
 
 namespace Infociel.Repositories
 {
@@ -16,10 +17,36 @@ namespace Infociel.Repositories
     {
         public void Add(ClientModel clientModel)
         {
-            throw new NotImplementedException();
+            using (var connection = GetConnection())
+            using (var command = new MySqlCommand())
+            {
+                connection.Open();
+                command.Connection = connection;
+
+                command.CommandText = @"
+            INSERT INTO janna_dg_clients 
+                (client_code, libelle, adresse_1, adresse_codepostal, adresse_ville, siret, telephone, portable, representant_id, modification_par)
+            VALUES 
+                (@client_code, @libelle, @adresse_1, @adresse_codepostal, @adresse_ville, @siret, @telephone, @portable, @representant_id, @modification_par)";
+
+                command.Parameters.AddWithValue("@client_code", clientModel.ClientCode ?? "");
+                command.Parameters.AddWithValue("@libelle", clientModel.Libelle ?? "");
+                command.Parameters.AddWithValue("@adresse_1", clientModel.Address ?? "");
+                command.Parameters.AddWithValue("@adresse_codepostal", clientModel.ZipCode ?? "");
+                command.Parameters.AddWithValue("@adresse_ville", clientModel.City ?? "");
+                command.Parameters.AddWithValue("@siret", clientModel.Siret ?? "");
+                command.Parameters.AddWithValue("@telephone", clientModel.Telephone ?? (object)DBNull.Value);
+                command.Parameters.AddWithValue("@portable", clientModel.Phone ?? (object)DBNull.Value);
+                command.Parameters.AddWithValue("@representant_id", clientModel.Representative ?? (object)DBNull.Value);
+                command.Parameters.AddWithValue("@modification_par", clientModel.Modifiedby ?? (object)DBNull.Value);
+
+                command.ExecuteNonQuery();
+            }
+
+            Console.WriteLine("✅ Client inserted successfully.");
         }
 
-       
+
 
         public void Edit(ClientModel clientModel)
         {

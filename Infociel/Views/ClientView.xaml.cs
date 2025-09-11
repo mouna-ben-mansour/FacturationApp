@@ -26,5 +26,10 @@ namespace Infociel.Views
             LocalizationService.Instance.RegisterViewResources("ClientView");
             InitializeComponent();
         }
+
+        private void OpenAddClient(object sender, RoutedEventArgs e)
+        {
+            var addClientWindow = new AddClientView(); addClientWindow.Show();
+        }
     }
 }
