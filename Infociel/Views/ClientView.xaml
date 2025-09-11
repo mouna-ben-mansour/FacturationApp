@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:Infociel.Views" 
              xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
              xmlns:ext="clr-namespace:Infociel.Extensions"
+             xmlns:resx="clr-namespace:Infociel.Resources"
              mc:Ignorable="d" 
              xmlns:converters="clr-namespace:Infociel.Converters"
              d:DesignHeight="450" d:DesignWidth="800">
@@ -58,7 +59,7 @@
         <!-- Filter -->
         <Grid Width="200"  HorizontalAlignment="Right" Grid.Row="3">
             <TextBlock Margin="15 0" VerticalAlignment="Center" Foreground="#b0b9c6" IsHitTestVisible="false"
-           Panel.ZIndex="1" Text="Search Clients ..."
+           Panel.ZIndex="1" Text="{ext:Localize Search_placeholder}"
                       Visibility="{Binding ElementName=txtFilter, Path=Text.IsEmplty, Converter={StaticResource BooleanToVisibility}}"/>
             <TextBox x:Name="txtFilter" Style="{StaticResource textboxFilter}"/>
         </Grid>
@@ -74,31 +75,18 @@
                     </DataGridCheckBoxColumn.HeaderTemplate>
                 </DataGridCheckBoxColumn>
 
-                <DataGridTextColumn Binding="{Binding Id}" Header="#" IsReadOnly="True" CanUserResize="False" Width="auto" />
-                <DataGridTextColumn Binding="{Binding FirstName}" Header="First name"  IsReadOnly="True"  Width="*"/>
-                <DataGridTextColumn Binding="{Binding LastName}" Header="Last name"  IsReadOnly="True"  Width="*"/>
-                <DataGridTextColumn Binding="{Binding Username}" Header="Identifiant"  IsReadOnly="True"  Width="*"/>
-                <DataGridTextColumn Binding="{Binding Email}" Header="Email"  IsReadOnly="True"  Width="auto"/>
-                <DataGridTextColumn Binding="{Binding Created}" Header="Date de création"  IsReadOnly="True"  Width="*"/>
-                <DataGridTextColumn Binding="{Binding Connected}" Header="Dernière connexion"  IsReadOnly="True"  Width="*"/>
-                <DataGridTemplateColumn Header="Status" Width="Auto" IsReadOnly="True">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Border Background="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
-                                Padding="8 2"
-                                CornerRadius="5"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}"
-                                       Foreground="White"
-                                       FontWeight="SemiBold"
-                                       FontSize="12"
-                                       HorizontalAlignment="Center"/>
-                            </Border>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTextColumn Binding="{Binding Pays}" Header="Pays"  IsReadOnly="True"  Width="auto"/>
+                <DataGridTextColumn Binding="{Binding ClientId}" Header="{x:Static resx:ClientViewResources.Client_Number}" IsReadOnly="True" CanUserResize="False" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding ClientCode}" Header="{x:Static resx:ClientViewResources.Client_Code}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding Libelle}" Header="{x:Static resx:ClientViewResources.Client_Name}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding Address}" Header="{x:Static resx:ClientViewResources.Client_Address}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding ZipCode}" Header="{x:Static resx:ClientViewResources.Client_CP}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding City}" Header="{x:Static resx:ClientViewResources.Client_City}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding Siret}" Header="{x:Static resx:ClientViewResources.Client_Siret}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding Telephone}" Header="{x:Static resx:ClientViewResources.Client_Telephone_NB}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding Phone}" Header="{x:Static resx:ClientViewResources.Client_Phone_NB}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding Modifiedby}" Header="{x:Static resx:ClientViewResources.Client_Modified_By}" IsReadOnly="True" Width="*" />
+
+                <DataGridTextColumn Binding="{Binding Representative}" Header="{x:Static resx:ClientViewResources.Client_Representative}"  IsReadOnly="True"  Width="auto"/>
                 <DataGridTemplateColumn Header="Actions" IsReadOnly="True" Width="auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

@@ -8,15 +8,16 @@ namespace Infociel.Models
 {
     public class ClientModel
     {
-        public string Id { get; set; }
-        public string Username { get; set; }
-        public string Password { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string Email { get; set; }
-        public int Status { get; set; }
-        public DateTime? Connected { get; set; }
-        public DateTime? Created { get; set; }
-        public string Country { get; set; }
+        public string ClientId { get; set; }
+        public string ClientCode { get; set; }
+        public string Libelle { get; set; }
+        public string Address { get; set; }
+        public string ZipCode { get; set; }
+        public string City { get; set; }
+        public string Siret { get; set; }
+        public string Telephone { get; set; }
+        public string Phone { get; set; }
+        public string Representative { get; set; }
+        public string Modifiedby { get; set; }
     }
 }

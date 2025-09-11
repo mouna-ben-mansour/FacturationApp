@@ -70,6 +70,114 @@ namespace Infociel.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adresse.
+        /// </summary>
+        public static string Client_Address {
+            get {
+                return ResourceManager.GetString("Client_Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ville.
+        /// </summary>
+        public static string Client_City {
+            get {
+                return ResourceManager.GetString("Client_City", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Code.
+        /// </summary>
+        public static string Client_Code {
+            get {
+                return ResourceManager.GetString("Client_Code", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to C.P.
+        /// </summary>
+        public static string Client_CP {
+            get {
+                return ResourceManager.GetString("Client_CP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modifier par.
+        /// </summary>
+        public static string Client_Modified_By {
+            get {
+                return ResourceManager.GetString("Client_Modified_By", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string Client_Name {
+            get {
+                return ResourceManager.GetString("Client_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Numero.
+        /// </summary>
+        public static string Client_Number {
+            get {
+                return ResourceManager.GetString("Client_Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Portable.
+        /// </summary>
+        public static string Client_Phone_NB {
+            get {
+                return ResourceManager.GetString("Client_Phone_NB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Représentant.
+        /// </summary>
+        public static string Client_Representative {
+            get {
+                return ResourceManager.GetString("Client_Representative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Siret.
+        /// </summary>
+        public static string Client_Siret {
+            get {
+                return ResourceManager.GetString("Client_Siret", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Téléphone.
+        /// </summary>
+        public static string Client_Telephone_NB {
+            get {
+                return ResourceManager.GetString("Client_Telephone_NB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filtrer par.
+        /// </summary>
+        public static string Filter_By {
+            get {
+                return ResourceManager.GetString("Filter_By", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Clients.
         /// </summary>
         public static string Page_Title {
@@ -79,7 +187,7 @@ namespace Infociel.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Search here ...
+        ///   Looks up a localized string similar to Rechercher ...
         /// </summary>
         public static string Search_placeholder {
             get {

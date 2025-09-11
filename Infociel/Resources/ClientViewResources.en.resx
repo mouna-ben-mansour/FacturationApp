@@ -120,10 +120,46 @@
   <data name="Add_Btn" xml:space="preserve">
     <value>Add</value>
   </data>
+  <data name="Filter_By" xml:space="preserve">
+    <value>Filter by</value>
+  </data>
+  <data name="Client_Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
   <data name="Page_Title" xml:space="preserve">
     <value>Clients</value>
   </data>
   <data name="Search_placeholder" xml:space="preserve">
     <value>Search here ..</value>
+  </data>
+  <data name="Client_Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Client_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Client_Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Client_CP" xml:space="preserve">
+    <value>Zip code</value>
+  </data>
+  <data name="Client_City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Client_Siret" xml:space="preserve">
+    <value>Siret</value>
+  </data>
+  <data name="Client_Telephone_NB" xml:space="preserve">
+    <value>Telephone</value>
+  </data>
+  <data name="Client_Phone_NB" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Client_Modified_By" xml:space="preserve">
+    <value>Modified by</value>
+  </data>
+  <data name="Client_Representative" xml:space="preserve">
+    <value>Representative</value>
   </data>
 </root>

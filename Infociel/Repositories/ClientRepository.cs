@@ -35,33 +35,35 @@ namespace Infociel.Repositories
                 connection.Open();
                 command.Connection = connection;
                 command.CommandText = @"
-            SELECT u.id, u.first_name, u.last_name, u.email, u.username,
-                   u.status, u.connected, u.created,
-                   r.id AS role_id, r.name AS role_name
-            FROM c_users AS u
-            JOIN c_roles AS r ON u.role_id = r.id
-            WHERE u.role_id > 0
-            ORDER BY u.last_name ASC";
+            SELECT c.client_id, c.client_code, c.libelle, c.adresse_1, c.adresse_codepostal,
+                   c.adresse_ville, c.siret, c.telephone,c.portable,
+                   CONCAT(rep.nom, ' ', rep.prenom) AS representant_fullname, 
+                   CONCAT(modif.nom, ' ', modif.prenom) AS modification_par_fullname
+            FROM janna_dg_clients AS c
+            LEFT JOIN janna_dg_users AS rep ON rep.id = c.representant_id
+            LEFT JOIN janna_dg_users AS modif ON modif.id = c.modification_par";
 
                 using (var reader = command.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        var user = new ClientModel()
+                        var client = new ClientModel()
                         {
-                            Id = reader["id"].ToString(),
-                            Username = reader["username"].ToString(),
-                            Password = string.Empty, // On ne renvoie jamais le password !
-                            FirstName = reader["first_name"].ToString(),
-                            LastName = reader["last_name"].ToString(),
-                            Email = reader["email"].ToString(),
-                            Status = reader["status"] != DBNull.Value ? Convert.ToInt32(reader["status"]) : 0,
-                            Connected = reader["connected"] != DBNull.Value ? Convert.ToDateTime(reader["connected"]) : (DateTime?)null,
-                            Created = reader["created"] != DBNull.Value ? Convert.ToDateTime(reader["created"]) : (DateTime?)null
+                            ClientId = reader["client_id"]?.ToString(),
+                            ClientCode = reader["client_code"]?.ToString(),
+                            Libelle = reader["libelle"]?.ToString(),
+                            Address = reader["adresse_1"]?.ToString(),
+                            ZipCode = reader["adresse_codepostal"]?.ToString(),
+                            City = reader["adresse_ville"]?.ToString(),
+                            Siret = reader["siret"]?.ToString(),
+                            Telephone = reader["telephone"]?.ToString(),
+                            Phone = reader["portable"]?.ToString(),
+                            Representative = reader["representant_fullname"]?.ToString(),
+                            Modifiedby = reader["modification_par_fullname"]?.ToString()
 
                         };
 
-                        users.Add(user);
+                        users.Add(client);
                     }
                 }
             }
