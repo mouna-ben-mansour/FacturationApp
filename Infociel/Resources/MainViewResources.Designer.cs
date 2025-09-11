@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Infociel.Properties {
+namespace Infociel.Resources {
     using System;
     
     
@@ -22,24 +22,24 @@ namespace Infociel.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Resources {
+    public class MainViewResources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Resources() {
+        internal MainViewResources() {
         }
         
         /// <summary>
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Infociel.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Infociel.Resources.MainViewResources", typeof(MainViewResources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -51,7 +51,7 @@ namespace Infociel.Properties {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -63,7 +63,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Fermer.
         /// </summary>
-        internal static string Common_Close {
+        public static string Common_Close {
             get {
                 return ResourceManager.GetString("Common_Close", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Agrandir.
         /// </summary>
-        internal static string Common_Maximize {
+        public static string Common_Maximize {
             get {
                 return ResourceManager.GetString("Common_Maximize", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Réduire.
         /// </summary>
-        internal static string Common_Minimize {
+        public static string Common_Minimize {
             get {
                 return ResourceManager.GetString("Common_Minimize", resourceCulture);
             }
@@ -90,43 +90,16 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Échec de la connexion. Veuillez réessayer..
         /// </summary>
-        internal static string Error_ConnectionFailed {
+        public static string Error_ConnectionFailed {
             get {
                 return ResourceManager.GetString("Error_ConnectionFailed", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Le mot de passe est requis.
-        /// </summary>
-        internal static string Error_EmptyPassword {
-            get {
-                return ResourceManager.GetString("Error_EmptyPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Le nom d&apos;utilisateur est requis.
-        /// </summary>
-        internal static string Error_EmptyUsername {
-            get {
-                return ResourceManager.GetString("Error_EmptyUsername", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nom d&apos;utilisateur ou mot de passe incorrect.
-        /// </summary>
-        internal static string Error_InvalidCredentials {
-            get {
-                return ResourceManager.GetString("Error_InvalidCredentials", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Erreur lors de la déconnexion.
         /// </summary>
-        internal static string Error_Logout {
+        public static string Error_Logout {
             get {
                 return ResourceManager.GetString("Error_Logout", resourceCulture);
             }
@@ -135,7 +108,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Erreur de déconnexion.
         /// </summary>
-        internal static string Error_Logout_Title {
+        public static string Error_Logout_Title {
             get {
                 return ResourceManager.GetString("Error_Logout_Title", resourceCulture);
             }
@@ -144,7 +117,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Application de gestion - Version 1.0\n\nDéveloppée par Infociel\n\nPour toute aide, contactez le support technique..
         /// </summary>
-        internal static string Help_AboutApplication {
+        public static string Help_AboutApplication {
             get {
                 return ResourceManager.GetString("Help_AboutApplication", resourceCulture);
             }
@@ -153,7 +126,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Aide.
         /// </summary>
-        internal static string Help_Title {
+        public static string Help_Title {
             get {
                 return ResourceManager.GetString("Help_Title", resourceCulture);
             }
@@ -162,106 +135,25 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Utilisateur invalide.
         /// </summary>
-        internal static string Invalid_UserMessage {
+        public static string Invalid_UserMessage {
             get {
                 return ResourceManager.GetString("Invalid_UserMessage", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Votre application ultime.
-        /// </summary>
-        internal static string Login_AppDescription {
-            get {
-                return ResourceManager.GetString("Login_AppDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to INFOCIEL.
-        /// </summary>
-        internal static string Login_AppName {
-            get {
-                return ResourceManager.GetString("Login_AppName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SE CONNECTER.
-        /// </summary>
-        internal static string Login_Button {
-            get {
-                return ResourceManager.GetString("Login_Button", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mot de passe oublié ?.
-        /// </summary>
-        internal static string Login_ForgotPassword {
-            get {
-                return ResourceManager.GetString("Login_ForgotPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mot de passe.
-        /// </summary>
-        internal static string Login_Password {
-            get {
-                return ResourceManager.GetString("Login_Password", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Réinitialiser.
-        /// </summary>
-        internal static string Login_Reset {
-            get {
-                return ResourceManager.GetString("Login_Reset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to CONNEXION.
-        /// </summary>
-        internal static string Login_Title {
-            get {
-                return ResourceManager.GetString("Login_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nom d&apos;utilisateur.
-        /// </summary>
-        internal static string Login_Username {
-            get {
-                return ResourceManager.GetString("Login_Username", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Déconnexion.
         /// </summary>
-        internal static string Main_Logout {
+        public static string Main_Logout {
             get {
                 return ResourceManager.GetString("Main_Logout", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Veuillez sélectionner une option du menu.
-        /// </summary>
-        internal static string Main_SelectMenuOption {
-            get {
-                return ResourceManager.GetString("Main_SelectMenuOption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Infociel.
         /// </summary>
-        internal static string Main_Title {
+        public static string Main_Title {
             get {
                 return ResourceManager.GetString("Main_Title", resourceCulture);
             }
@@ -270,7 +162,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Comptabilité.
         /// </summary>
-        internal static string Menu_Accounting {
+        public static string Menu_Accounting {
             get {
                 return ResourceManager.GetString("Menu_Accounting", resourceCulture);
             }
@@ -279,7 +171,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Clients.
         /// </summary>
-        internal static string Menu_Clients {
+        public static string Menu_Clients {
             get {
                 return ResourceManager.GetString("Menu_Clients", resourceCulture);
             }
@@ -288,7 +180,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Fichier.
         /// </summary>
-        internal static string Menu_File {
+        public static string Menu_File {
             get {
                 return ResourceManager.GetString("Menu_File", resourceCulture);
             }
@@ -297,7 +189,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Finance.
         /// </summary>
-        internal static string Menu_Finance {
+        public static string Menu_Finance {
             get {
                 return ResourceManager.GetString("Menu_Finance", resourceCulture);
             }
@@ -306,7 +198,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Dépenses Générales.
         /// </summary>
-        internal static string Menu_GeneralExpenses {
+        public static string Menu_GeneralExpenses {
             get {
                 return ResourceManager.GetString("Menu_GeneralExpenses", resourceCulture);
             }
@@ -315,7 +207,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Produits.
         /// </summary>
-        internal static string Menu_Products {
+        public static string Menu_Products {
             get {
                 return ResourceManager.GetString("Menu_Products", resourceCulture);
             }
@@ -324,7 +216,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Fournisseurs.
         /// </summary>
-        internal static string Menu_Suppliers {
+        public static string Menu_Suppliers {
             get {
                 return ResourceManager.GetString("Menu_Suppliers", resourceCulture);
             }
@@ -333,7 +225,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Outils.
         /// </summary>
-        internal static string Menu_Tools {
+        public static string Menu_Tools {
             get {
                 return ResourceManager.GetString("Menu_Tools", resourceCulture);
             }
@@ -342,7 +234,7 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Utilisateurs.
         /// </summary>
-        internal static string Menu_Users {
+        public static string Menu_Users {
             get {
                 return ResourceManager.GetString("Menu_Users", resourceCulture);
             }
@@ -351,25 +243,16 @@ namespace Infociel.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Fenêtres.
         /// </summary>
-        internal static string Menu_Windows {
+        public static string Menu_Windows {
             get {
                 return ResourceManager.GetString("Menu_Windows", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bienvenue dans la section {0}. Cette fonctionnalité est en cours de développement..
-        /// </summary>
-        internal static string Placeholder_Message {
-            get {
-                return ResourceManager.GetString("Placeholder_Message", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Bienvenue.
         /// </summary>
-        internal static string Welcome_Message {
+        public static string Welcome_Message {
             get {
                 return ResourceManager.GetString("Welcome_Message", resourceCulture);
             }

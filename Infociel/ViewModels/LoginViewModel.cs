@@ -1,5 +1,5 @@
 ﻿using Infociel.Models;
-using Infociel.Properties;
+using Infociel.Resources;
 using Infociel.Repositories;
 using System;
 using System.Collections.Generic;
@@ -119,7 +119,7 @@ namespace Infociel.ViewModels
             }
             else
             {
-                ErrorMessage = Resources.Error_InvalidCredentials;
+                ErrorMessage = LoginViewResources.Error_InvalidCredentials;
             }
 
         }

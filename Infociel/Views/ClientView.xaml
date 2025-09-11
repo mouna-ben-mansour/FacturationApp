@@ -3,7 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Infociel.Views" xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+             xmlns:local="clr-namespace:Infociel.Views" 
+             xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+             xmlns:ext="clr-namespace:Infociel.Extensions"
              mc:Ignorable="d" 
              xmlns:converters="clr-namespace:Infociel.Converters"
              d:DesignHeight="450" d:DesignWidth="800">
@@ -23,7 +25,7 @@
         </Grid.RowDefinitions>
         <Grid Width="300"  HorizontalAlignment="Left">
             <TextBlock Margin="20 0" VerticalAlignment="Center" Foreground="#b0b9c6" IsHitTestVisible="false"
-                Panel.ZIndex="1" Text="Search here ..."
+                Panel.ZIndex="1" Text="{ext:Localize Search_placeholder}"
                            Visibility="{Binding ElementName=txtSearch, Path=Text.IsEmplty, Converter={StaticResource BooleanToVisibility}}"/>
             <TextBox x:Name="txtSearch" Style="{StaticResource textboxSearch}"/>
             <fa:IconImage Icon="Search" Margin="0 0 15 0" Width="15" Height="15" Foreground="#b0b9c6"
@@ -35,17 +37,20 @@
         <Button Style="{StaticResource topButton}" Margin="0 0 55 0"  HorizontalAlignment="Right">
             <fa:IconImage Icon="Bell"  Style="{StaticResource TopButtonIconStyle}"/>
         </Button>
-        <TextBlock Text="Clients" Grid.Row="1" FontSize="32" FontWeight="SemiBold" Margin="0 20 0 0"
+        <TextBlock Text="{ext:Localize Page_Title}" Grid.Row="1" FontSize="32" FontWeight="SemiBold" Margin="0 20 0 0"
                    HorizontalAlignment="Left" Foreground="#121518"/>
         <Button Style="{StaticResource addButton}">
             <StackPanel Orientation="Horizontal">
                 <fa:IconImage Icon="plus" VerticalAlignment="Center" Width="11" Height="11" Margin="0 1 8 0" Foreground="#ffffff"/>
-                <TextBlock Text="Add New Client"/>
+                <TextBlock Text="{ext:Localize Add_Btn}"/>
             </StackPanel>
         </Button>
         <Separator Height="1" Grid.Row="2" Background="#dae2ea" Margin="0 -1 0 10"/>
-        <TextBlock Text="68 Clients" Grid.Row="3" FontSize="18" FontWeight="SemiBold"
-           Foreground="#121518" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="3" FontSize="18" FontWeight="SemiBold"
+           Foreground="#121518" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Run Text="68 " />
+            <Run Text="{ext:Localize Page_Title}" />
+        </TextBlock>
 
         <TextBlock Text="Filter by" Grid.Row="3" FontSize="13" FontWeight="SemiBold" Margin="0 0 215 0"
            Foreground="#121518" HorizontalAlignment="Right" VerticalAlignment="Center"/>

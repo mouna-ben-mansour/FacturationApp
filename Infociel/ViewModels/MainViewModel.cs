@@ -1,5 +1,5 @@
 ﻿using Infociel.Models;
-using Infociel.Properties;
+using Infociel.Resources;
 using Infociel.Repositories;
 using Infociel.Views;
 using Infociel.Infrastructure;
@@ -13,6 +13,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+
 
 
 namespace Infociel.ViewModels
@@ -61,12 +62,12 @@ namespace Infociel.ViewModels
             if (user != null)
             {
                 CurrentUserAccount.Username = user.Username;
-                CurrentUserAccount.DisplayName = $"{Resources.Welcome_Message} {user.FirstName} {user.LastName}";
+                CurrentUserAccount.DisplayName = $"{MainViewResources.Welcome_Message} {user.FirstName} {user.LastName}";
                 CurrentUserAccount.ProfilePicture = null;
             }
             else
             {
-                CurrentUserAccount.DisplayName = Resources.Invalid_UserMessage; 
+                CurrentUserAccount.DisplayName = MainViewResources.Invalid_UserMessage; 
               //  Application.Current.Shutdown();
             }
         }
@@ -105,8 +106,8 @@ namespace Infociel.ViewModels
             catch (Exception ex)
             {
                 // Handle logout error
-                System.Windows.MessageBox.Show($"{Resources.Error_Logout}: {ex.Message}",
-                    $"{ Resources.Error_Logout_Title}",
+                System.Windows.MessageBox.Show($"{MainViewResources.Error_Logout}: {ex.Message}",
+                    $"{MainViewResources.Error_Logout_Title}",
                     System.Windows.MessageBoxButton.OK,
                     System.Windows.MessageBoxImage.Error);
             }
@@ -115,10 +116,10 @@ namespace Infociel.ViewModels
         {
             // Implement help system
             var helpMessage = GetLocalizedString("Help_AboutApplication") ??
-               $"{Resources.Help_AboutApplication}";
+               $"{MainViewResources.Help_AboutApplication}";
 
             System.Windows.MessageBox.Show(helpMessage,
-                GetLocalizedString("Help_Title") ?? $"{Resources.Help_Title}",
+                GetLocalizedString("Help_Title") ?? $"{MainViewResources.Help_Title}",
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Information);
         }
@@ -132,7 +133,7 @@ namespace Infociel.ViewModels
             {
                 // Implement your localization logic here
                 // This should match your existing localization system
-                return Resources.ResourceManager.GetString(key);
+                return MainViewResources.ResourceManager.GetString(key);
                // return null; // Placeholder - implement based on your localization system
             }
             catch

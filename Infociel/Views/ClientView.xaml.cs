@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infociel.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,7 @@ namespace Infociel.Views
     {
         public ClientView()
         {
+            LocalizationService.Instance.RegisterViewResources("ClientView");
             InitializeComponent();
         }
     }

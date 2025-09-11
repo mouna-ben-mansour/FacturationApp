@@ -25,9 +25,11 @@ namespace Infociel.Views
             InitializeComponent();
             InitializeLanguage();
             UpdateLanguageButtons();
+          
         }
         private void InitializeLanguage()
         {
+            LocalizationService.Instance.RegisterViewResources("LoginView");
             // Load saved language preference or use system default
             var savedLanguage = Properties.Settings.Default.Language;
 

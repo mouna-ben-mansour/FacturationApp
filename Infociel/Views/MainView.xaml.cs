@@ -25,9 +25,11 @@ namespace Infociel.Views
        
             public MainView()
             {
-                InitializeComponent();
+            LocalizationService.Instance.RegisterViewResources("MainView");
+            InitializeComponent();
                 InitializeLanguage();
                 UpdateLanguageButtons();
+          
 
         }
 
