@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Infociel.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,6 +22,7 @@ namespace Infociel.Views
     {
         public AddClientView()
         {
+            LocalizationService.Instance.RegisterViewResources("AddClientView");
             InitializeComponent();
             this.MaxHeight = SystemParameters.WorkArea.Height;
         }

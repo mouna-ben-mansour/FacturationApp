@@ -19,7 +19,7 @@ namespace Infociel.ViewModels
         private readonly IClientRepository _clientRepository;
         public ICommand AddClientCommand { get; }
 
-        private ObservableCollection<ClientModel> _clients;
+        private ObservableCollection<ClientModel> _clients = new ObservableCollection<ClientModel>();
         public ObservableCollection<ClientModel> Clients
         {
             get => _clients;
@@ -41,6 +41,7 @@ namespace Infociel.ViewModels
 
         private void ExecuteAddClient(object parameter)
         {
+
             // Create and show the modal window
             var addClientWindow = new AddClientView();
 

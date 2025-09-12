@@ -44,6 +44,15 @@
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
+    <Style x:Key="TitleModalStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontFamily" Value="Montserrat"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
     <!-- Input Styles -->
     <Style x:Key="LoginTextBoxStyle" TargetType="TextBox">
         <Setter Property="FontSize" Value="13"/>
@@ -391,7 +400,7 @@
         </Style.Triggers>
     </Style>
     <Style  x:Key="addButton" TargetType="Button">
-        <Setter Property="Background" Value="#6741d9" />
+        <Setter Property="Background" Value="{StaticResource BorderBrush}" />
         <Setter Property="Foreground" Value="#ffffff" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Width" Value="150" />
@@ -572,7 +581,7 @@
     </Style>
 
     <Style x:Key="PrimaryButtonStyle1" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
-        <Setter Property="Background" Value="#6366F1"/>
+        <Setter Property="Background" Value="{StaticResource BorderBrush}"/>
         <Setter Property="Foreground" Value="White"/>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">

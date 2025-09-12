@@ -23,6 +23,7 @@ namespace Infociel
                 if (loginView.IsVisible == false && loginView.IsLoaded)
                 {
                     var mainView = new MainView();
+                    Application.Current.MainWindow = mainView;
                     mainView.Show();
                     loginView.Close();
                 }

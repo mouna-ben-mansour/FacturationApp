@@ -16,14 +16,14 @@ namespace Infociel.ViewModels
 {
     public class AddClientViewModel: ViewModelBase
     {
-        private ClientModel _client;
+        private ClientModel _client = new ClientModel();
         public ICommand SaveCommand { get; }
         public ICommand CancelCommand { get; }
 
-        public event EventHandler<ClientModel> ClientSaved;
-        public event EventHandler Cancelled;
+        public event EventHandler<ClientModel>? ClientSaved;
+        public event EventHandler? Cancelled;
 
-        public event Action<bool?> RequestClose;
+        public event Action<bool?>? RequestClose;
         public AddClientViewModel()
         {
             SaveCommand = new RelayCommand(Save);

@@ -162,4 +162,10 @@
   <data name="Client_Representative" xml:space="preserve">
     <value>Representative</value>
   </data>
+  <data name="Add_Client" xml:space="preserve">
+    <value>Add client</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
 </root>
