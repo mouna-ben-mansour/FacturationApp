@@ -15,5 +15,6 @@ namespace Infociel.Models
         void Remove(int id);
         ClientModel GetById(int id);
         IEnumerable<ClientModel> GetByAll();
+        void RemoveMultiple(IEnumerable<int> enumerable);
     }
 }

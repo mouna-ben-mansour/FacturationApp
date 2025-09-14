@@ -76,7 +76,7 @@ namespace Infociel.Repositories
                     {
                         var client = new ClientModel()
                         {
-                            ClientId = reader["client_id"]?.ToString(),
+                            ClientId = reader["client_id"] != DBNull.Value ? Convert.ToInt32(reader["client_id"]) : 0,
                             ClientCode = reader["client_code"]?.ToString(),
                             Libelle = reader["libelle"]?.ToString(),
                             Address = reader["adresse_1"]?.ToString(),
@@ -103,9 +103,92 @@ namespace Infociel.Repositories
             throw new NotImplementedException();
         }
 
-        public void Remove(int id)
+        public void Remove(int clientId)
         {
-            throw new NotImplementedException();
+            using var connection = GetConnection();
+            using var command = new MySqlCommand();
+            command.Connection = connection;
+
+            try
+            {
+                connection.Open();
+
+                // Optional: Check if client exists first
+                command.CommandText = "SELECT COUNT(*) FROM janna_dg_clients WHERE client_id = @client_id";
+                command.Parameters.AddWithValue("@client_id", clientId);
+                var exists = Convert.ToInt32(command.ExecuteScalar()) > 0;
+
+                if (!exists)
+                    throw new ArgumentException($"Client with ID {clientId} does not exist.");
+
+                // Now delete the client
+                command.Parameters.Clear();
+                command.CommandText = "DELETE FROM janna_dg_clients WHERE client_id = @client_id";
+                command.Parameters.AddWithValue("@client_id", clientId);
+
+                int rowsAffected = command.ExecuteNonQuery();
+
+                if (rowsAffected == 0)
+                    throw new InvalidOperationException($"Failed to delete client with ID {clientId}.");
+            }
+            catch (MySqlException ex)
+            {
+                // Log and rethrow database-related errors
+                Console.WriteLine($"MySQL error during delete: {ex.Message}");
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected error during delete: {ex.Message}");
+                throw;
+            }
         }
+
+        public void Remove(ClientModel client)
+        {
+            if (client == null)
+                throw new ArgumentNullException(nameof(client));
+
+            Remove(client.ClientId);
+        }
+
+        public void RemoveMultiple(IEnumerable<int> clientIds)
+        {
+            using var connection = GetConnection();
+            connection.Open();
+
+            using var command = connection.CreateCommand();
+            using var transaction = connection.BeginTransaction();
+
+            try
+            {
+                command.Connection = connection;
+                command.Transaction = transaction;
+
+                var idsList = clientIds.ToList();
+                if (!idsList.Any())
+                    return;
+
+                // Build parameterized query
+                var parameters = idsList.Select((id, index) => $"@id{index}").ToList();
+                command.CommandText = $"DELETE FROM janna_dg_clients WHERE client_id IN ({string.Join(",", parameters)})";
+
+                for (int i = 0; i < idsList.Count; i++)
+                {
+                    command.Parameters.AddWithValue($"@id{i}", idsList[i]);
+                }
+
+                command.ExecuteNonQuery();
+                transaction.Commit();
+            }
+            catch (Exception)
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
+
+
+
     }
 }

@@ -1,4 +1,7 @@
-﻿using Infociel.Services;
+﻿using Infociel.Models;
+using Infociel.Services;
+using Infociel.ViewModels;
+using MySqlX.XDevAPI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,9 +30,7 @@ namespace Infociel.Views
             InitializeComponent();
         }
 
-        private void OpenAddClient(object sender, RoutedEventArgs e)
-        {
-            var addClientWindow = new AddClientView(); addClientWindow.Show();
-        }
+
+
     }
 }
