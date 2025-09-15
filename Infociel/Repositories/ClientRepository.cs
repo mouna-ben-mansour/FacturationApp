@@ -27,7 +27,7 @@ namespace Infociel.Repositories
             INSERT INTO janna_dg_clients 
                 (client_code, libelle, adresse_1, adresse_codepostal, adresse_ville, siret, telephone, portable, representant_id, modification_par)
             VALUES 
-                (@client_code, @libelle, @adresse_1, @adresse_codepostal, @adresse_ville, @siret, @telephone, @portable, @representant_id, @modification_par)";
+                (@client_code, @libelle, @adresse_1, @adresse_codepostal, @adresse_ville, @siret, @telephone, @portable, @representant_id, @modification_par);SELECT LAST_INSERT_ID();";
 
                 command.Parameters.AddWithValue("@client_code", clientModel.ClientCode ?? "");
                 command.Parameters.AddWithValue("@libelle", clientModel.Libelle ?? "");
@@ -40,7 +40,8 @@ namespace Infociel.Repositories
                 command.Parameters.AddWithValue("@representant_id", clientModel.Representative ?? (object)DBNull.Value);
                 command.Parameters.AddWithValue("@modification_par", clientModel.Modifiedby ?? (object)DBNull.Value);
 
-                command.ExecuteNonQuery();
+                var insertedId = Convert.ToInt32(command.ExecuteScalar());
+                clientModel.ClientId = insertedId;
             }
 
             Console.WriteLine("✅ Client inserted successfully.");
@@ -50,8 +51,46 @@ namespace Infociel.Repositories
 
         public void Edit(ClientModel clientModel)
         {
-            throw new NotImplementedException();
+            if (clientModel == null)
+                throw new ArgumentNullException(nameof(clientModel));
+
+            using (var connection = GetConnection())
+            using (var command = new MySqlCommand())
+            {
+                connection.Open();
+                command.Connection = connection;
+
+                command.CommandText = @"
+            UPDATE janna_dg_clients
+            SET 
+                client_code = @client_code,
+                libelle = @libelle,
+                adresse_1 = @adresse_1,
+                adresse_codepostal = @adresse_codepostal,
+                adresse_ville = @adresse_ville,
+                siret = @siret,
+                telephone = @telephone,
+                portable = @portable
+            WHERE client_id = @client_id";
+
+                command.Parameters.AddWithValue("@client_id", clientModel.ClientId);
+                command.Parameters.AddWithValue("@client_code", clientModel.ClientCode ?? "");
+                command.Parameters.AddWithValue("@libelle", clientModel.Libelle ?? "");
+                command.Parameters.AddWithValue("@adresse_1", clientModel.Address ?? "");
+                command.Parameters.AddWithValue("@adresse_codepostal", clientModel.ZipCode ?? "");
+                command.Parameters.AddWithValue("@adresse_ville", clientModel.City ?? "");
+                command.Parameters.AddWithValue("@siret", clientModel.Siret ?? "");
+                command.Parameters.AddWithValue("@telephone", clientModel.Telephone ?? (object)DBNull.Value);
+                command.Parameters.AddWithValue("@portable", clientModel.Phone ?? (object)DBNull.Value);
+
+                var rowsAffected = command.ExecuteNonQuery();
+                if (rowsAffected == 0)
+                    throw new InvalidOperationException("No client was updated. Check if client_id exists.");
+            }
+
+            Console.WriteLine("✅ Client updated successfully.");
         }
+
 
         public IEnumerable<ClientModel> GetByAll()
         {

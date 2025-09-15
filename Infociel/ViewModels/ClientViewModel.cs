@@ -1,12 +1,13 @@
 ﻿using Infociel.Infrastructure;
 using Infociel.Models;
-using Infociel.Views;
 using Infociel.Resources;
+using Infociel.Views;
 using MySqlX.XDevAPI;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -52,7 +53,13 @@ namespace Infociel.ViewModels
 
         public bool CanRemoveClient => SelectedClient != null;
         public bool CanRemoveSelectedClients => Clients.Count(c => c.IsSelected) > 1;
+        private bool CanExecuteEditClient(object? parameter)
+        {
+            // Can edit if we have a selected client or if parameter is a ClientModel
+            return SelectedClient != null || parameter is ClientModel;
+        }
         public ICommand AddClientCommand { get; }
+        public ICommand EditClientCommand { get; }
         public ICommand RemoveClientCommand { get; }
         public ICommand RemoveSelectedClientsCommand { get; }
 
@@ -64,6 +71,7 @@ namespace Infociel.ViewModels
         {
             _clientRepository = clientRepository ?? throw new ArgumentNullException(nameof(clientRepository));
             AddClientCommand = new RelayCommand(ExecuteAddClient);
+            EditClientCommand = new RelayCommand(ExecuteEditClient, CanExecuteEditClient);
             RemoveClientCommand = new RelayCommand(ExecuteRemoveClient, param => param is ClientModel);
             RemoveSelectedClientsCommand = new RelayCommand(ExecuteRemoveSelectedClients, _ => CanRemoveSelectedClients);
 
@@ -131,6 +139,62 @@ namespace Infociel.ViewModels
             // Show the modal
             addClientWindow.Owner = Application.Current.MainWindow;
             addClientWindow.ShowDialog();
+        }
+
+        private void ExecuteEditClient(object parameter)
+        {
+            if (parameter is not ClientModel selectedClient)
+            {
+                MessageBox.Show("Please select a client to edit.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Create and show the modal window
+            var editClientWindow = new EditClientView();
+
+            // Create and assign the AddClientViewModel
+            var editClientVM = new EditClientViewModel(selectedClient);
+            editClientWindow.DataContext = editClientVM;
+
+            // Subscribe to events
+            editClientVM.ClientSaved += (s, updatedClient) =>
+            {
+                try
+                {
+                    _clientRepository.Edit(updatedClient);
+                    // Update the item in the observable collection
+                    var original = Clients.FirstOrDefault(c => c.ClientId == updatedClient.ClientId);
+                    if (original != null)
+                    {
+                        // Update properties manually (since you're cloning)
+                        original.ClientCode = updatedClient.ClientCode;
+                        original.Libelle = updatedClient.Libelle;
+                        original.Address = updatedClient.Address;
+                        original.ZipCode = updatedClient.ZipCode;
+                        original.City = updatedClient.City;
+                        original.Siret = updatedClient.Siret;
+                        original.Telephone = updatedClient.Telephone;
+                        original.Phone = updatedClient.Phone;
+
+                        OnPropertyChanged(nameof(Clients));
+                    }
+                    MessageBox.Show("✅ Client edited successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    editClientWindow.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error saving client: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            };
+
+            editClientVM.Cancelled += (s, e) =>
+            {
+                editClientWindow.Close(); // Close dialog on cancel
+            };
+
+            // Show the modal
+            editClientWindow.Owner = Application.Current.MainWindow;
+            editClientWindow.ShowDialog();
         }
 
         private void ExecuteRemoveClient(object? parameter)
