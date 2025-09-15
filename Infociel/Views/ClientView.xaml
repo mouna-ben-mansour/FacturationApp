@@ -25,10 +25,9 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <Grid Width="300"  HorizontalAlignment="Left">
-            <Button Content="🗑 Delete Selected" 
-        Style="{ StaticResource gridRemoveButton}" Margin="5 0 0 0"
-        Command="{Binding RemoveSelectedClientsCommand}" />
-           <!-- <TextBlock Margin="20 0" VerticalAlignment="Center" Foreground="#b0b9c6" IsHitTestVisible="false"
+            <TextBlock Text="{ext:Localize Page_Title}"  FontSize="32" FontWeight="SemiBold" Margin="0 20 0 0"
+            HorizontalAlignment="Left" Foreground="#121518"/>
+            <!-- <TextBlock Margin="20 0" VerticalAlignment="Center" Foreground="#b0b9c6" IsHitTestVisible="false"
                 Panel.ZIndex="1" Text="{ext:Localize Search_placeholder}"
                            Visibility="{Binding ElementName=txtSearch, Path=Text.IsEmplty, Converter={StaticResource BooleanToVisibility}}"/>
             <TextBox x:Name="txtSearch" Style="{StaticResource textboxSearch}"/>
@@ -41,16 +40,15 @@
         <Button Style="{StaticResource topButton}" Margin="0 0 55 0"  HorizontalAlignment="Right">
             <fa:IconImage Icon="Bell"  Style="{StaticResource TopButtonIconStyle}"/>
         </Button>
-        <TextBlock Text="{ext:Localize Page_Title}" Grid.Row="1" FontSize="32" FontWeight="SemiBold" Margin="0 20 0 0"
-                   HorizontalAlignment="Left" Foreground="#121518"/>
+
+        <Button Grid.Row="1" Content="🗑 Delete Selected" Style="{ StaticResource allRemoveButton}"  Command="{Binding RemoveSelectedClientsCommand}" />
         <Button Style="{StaticResource addButton}"  Command="{Binding AddClientCommand}">
             <StackPanel Orientation="Horizontal">
                 <fa:IconImage Icon="plus" VerticalAlignment="Center" Width="11" Height="11" Margin="0 1 8 0" Foreground="#ffffff"/>
                 <TextBlock Text="{ext:Localize Add_Btn}"/>
             </StackPanel>
         </Button>
-        <Separator Height="1" Grid.Row="2" Background="#dae2ea" Margin="0 -1 0 10"/>
-        <TextBlock Grid.Row="3" FontSize="18" FontWeight="SemiBold"
+       <TextBlock Grid.Row="3" FontSize="18" FontWeight="SemiBold"
            Foreground="#121518" HorizontalAlignment="Left" VerticalAlignment="Center">
             <Run Text="68 " />
             <Run Text="{ext:Localize Page_Title}" />
@@ -68,7 +66,7 @@
         </Grid>
         <!--  Grid -->
         <DataGrid  Style="{DynamicResource DataGridStyle1}" CellStyle="{DynamicResource DataGridCellStyle1}" ColumnHeaderStyle="{DynamicResource DataGridColumnHeaderStyle1}" RowStyle="{DynamicResource DataGridRowStyle1}" Grid.Row="4"
-     x:Name="clientsDataGrid"  ItemsSource="{Binding Clients}"   >
+     x:Name="clientsDataGrid"  ItemsSource="{Binding Clients}"  ScrollViewer.HorizontalScrollBarVisibility="Auto"  >
             <DataGrid.Columns>
                 <DataGridTemplateColumn CanUserResize="False" Width="auto">
                     <DataGridTemplateColumn.Header>
@@ -84,15 +82,15 @@
               
 
                 <DataGridTextColumn Binding="{Binding ClientId}" Header="{x:Static resx:ClientViewResources.Client_Number}" IsReadOnly="True" CanUserResize="False" Width="Auto" />
-                <DataGridTextColumn Binding="{Binding ClientCode}" Header="{x:Static resx:ClientViewResources.Client_Code}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Binding="{Binding Libelle}" Header="{x:Static resx:ClientViewResources.Client_Name}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Binding="{Binding Address}" Header="{x:Static resx:ClientViewResources.Client_Address}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding ClientCode}" Header="{x:Static resx:ClientViewResources.Client_Code}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding Libelle}" Header="{x:Static resx:ClientViewResources.Client_Name}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding Address}" Header="{x:Static resx:ClientViewResources.Client_Address}" IsReadOnly="True" Width="Auto" />
                 <DataGridTextColumn Binding="{Binding ZipCode}" Header="{x:Static resx:ClientViewResources.Client_CP}" IsReadOnly="True" Width="Auto" />
-                <DataGridTextColumn Binding="{Binding City}" Header="{x:Static resx:ClientViewResources.Client_City}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Binding="{Binding Siret}" Header="{x:Static resx:ClientViewResources.Client_Siret}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Binding="{Binding Telephone}" Header="{x:Static resx:ClientViewResources.Client_Telephone_NB}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Binding="{Binding Phone}" Header="{x:Static resx:ClientViewResources.Client_Phone_NB}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Binding="{Binding Modifiedby}" Header="{x:Static resx:ClientViewResources.Client_Modified_By}" IsReadOnly="True" Width="*" />
+                <DataGridTextColumn Binding="{Binding City}" Header="{x:Static resx:ClientViewResources.Client_City}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding Siret}" Header="{x:Static resx:ClientViewResources.Client_Siret}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding Telephone}" Header="{x:Static resx:ClientViewResources.Client_Telephone_NB}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding Phone}" Header="{x:Static resx:ClientViewResources.Client_Phone_NB}" IsReadOnly="True" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding Modifiedby}" Header="{x:Static resx:ClientViewResources.Client_Modified_By}" IsReadOnly="True" Width="Auto" />
 
                 <DataGridTextColumn Binding="{Binding Representative}" Header="{x:Static resx:ClientViewResources.Client_Representative}"  IsReadOnly="True"  Width="auto"/>
                 <DataGridTemplateColumn Header="Actions" IsReadOnly="True" Width="auto">
