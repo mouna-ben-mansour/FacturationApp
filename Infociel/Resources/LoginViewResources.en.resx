@@ -133,7 +133,7 @@
     <value>Password</value>
   </data>
   <data name="Login_Button" xml:space="preserve">
-    <value>LOG IN</value>
+    <value>Login</value>
   </data>
   <data name="Login_ForgotPassword" xml:space="preserve">
     <value>Forgot Password?</value>
