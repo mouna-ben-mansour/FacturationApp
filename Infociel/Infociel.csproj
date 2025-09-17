@@ -39,7 +39,9 @@
 	<!-- Images -->
 	<ItemGroup>
 		<Resource Include="Images\bk.jpg" />
-		<Resource Include="Images\key-icon.png" />
+		<Resource Include="Images\key-icon.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
 		<Resource Include="Images\user-icon.png" />
 	</ItemGroup>
 

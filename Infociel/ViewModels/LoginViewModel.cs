@@ -1,6 +1,7 @@
-﻿using Infociel.Models;
-using Infociel.Resources;
+﻿using Infociel.Infrastructure;
+using Infociel.Models;
 using Infociel.Repositories;
+using Infociel.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,9 +20,10 @@ namespace Infociel.ViewModels
     {
         //Fields
         private string _username;
-        private SecureString _password;
+        private string _password;
         private string _errorMessage;
         private bool _isViewVisible = true;
+        private bool _isPasswordVisible;
 
         private IUserRepository userRepository;
         //Properties
@@ -39,7 +41,7 @@ namespace Infociel.ViewModels
             }
         }
 
-        public SecureString Password
+        public string Password
         {
             get
             {
@@ -67,6 +69,15 @@ namespace Infociel.ViewModels
             }
         }
 
+        public bool IsPasswordVisible
+        {
+            get => _isPasswordVisible;
+            set
+            {
+                _isPasswordVisible = value;
+                OnPropertyChanged(nameof(IsPasswordVisible));
+            }
+        }
         public bool IsViewVisible
         {
             get
@@ -87,12 +98,16 @@ namespace Infociel.ViewModels
         public ICommand ShowPasswordCommand { get; }
         public ICommand RememberPasswordCommand { get; }
 
+        public ICommand TogglePasswordVisibilityCommand { get; }
+
         //Constructor
         public LoginViewModel()
         {
             userRepository = new UserRepository();
             LoginCommand = new ViewModelCommand(ExecuteLoginCommand, CanExecuteLoginCommand);
             RecoverPasswordCommand = new ViewModelCommand(p => ExecuteRecoverPassCommand("", ""));
+            TogglePasswordVisibilityCommand = new RelayCommand(ExecuteTogglePasswordVisibility);
+
         }
 
         private bool CanExecuteLoginCommand(object obj)
@@ -127,6 +142,10 @@ namespace Infociel.ViewModels
         private void ExecuteRecoverPassCommand(string username, string email)
         {
             throw new NotImplementedException();
+        }
+        private void ExecuteTogglePasswordVisibility(object parameter)
+        {
+            IsPasswordVisible = !IsPasswordVisible;
         }
     }
 }
